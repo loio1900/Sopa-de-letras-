@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Sopa de Letras: Racismo</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f4fb;--ink:#1b2140;--mut:#5d6585;--cell:#ffffff;--line:#d5daee;--sel:#bcd0ff;--acc:#2a3ba8;--card:#ffffff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1226;--ink:#eceffd;--mut:#9aa3cc;--cell:#1b2040;--line:#2f3666;--sel:#3a4c9a;--acc:#9fb2ff;--card:#161a35}}
+*{box-sizing:border-box}html{color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito Sans",system-ui,sans-serif;line-height:1.5}
+main{max-width:1040px;margin:0 auto;padding:22px 16px 44px}
+h1{font:800 clamp(1.8rem,5.5vw,2.9rem)/1.1 Fraunces,Georgia,serif;margin:0 0 8px;color:var(--ink);letter-spacing:-.02em}
+.stripes{display:flex;height:8px;border-radius:4px;overflow:hidden;max-width:340px;margin:0 0 14px}
+.stripes i{flex:1;transform-origin:left;animation:grow .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*55ms)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+p.sub{margin:0 0 20px;color:var(--mut);max-width:62ch}
+.wrap{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+#grid{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;width:min(100%,560px);user-select:none;touch-action:none;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.c{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:var(--cell);border-radius:5px;font:800 clamp(.65rem,2.9vw,1.05rem) "Nunito Sans",system-ui,sans-serif;cursor:pointer;animation:pop .45s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc((var(--r) + var(--c))*28ms)}
+@keyframes pop{from{opacity:0;transform:scale(.3) rotate(-12deg)}to{opacity:1;transform:none}}
+.c.sel{background:var(--sel)}
+.c.hit{background:var(--w);color:#fff;animation:hit .6s ease both;animation-delay:calc(var(--i)*70ms)}
+@keyframes hit{0%{transform:scale(1);background:var(--sel)}45%{transform:scale(1.4)}100%{transform:scale(1)}}
+aside{flex:1;min-width:270px}
+#bar{display:flex;gap:3px;margin:0 0 6px}
+#bar i{flex:1;height:10px;border-radius:3px;background:var(--line);transition:background .5s,transform .4s}
+#bar i.on{background:var(--w);transform:scaleY(1.5)}
+#st{margin:0 0 12px;font-weight:800;color:var(--acc)}
+ol{margin:0;padding:0;list-style:none;counter-reset:q}
+li{counter-increment:q;padding:7px 10px 7px 12px;margin-bottom:6px;font-size:.96rem;border-left:4px solid var(--line);background:var(--card);border-radius:0 8px 8px 0;transition:border-color .4s}
+li.done{border-left-color:var(--w);animation:flash .9s ease}
+@keyframes flash{0%{background:var(--sel)}100%{background:var(--card)}}
+.blank{display:inline-block;min-width:5.5em;border-bottom:2px solid var(--mut);vertical-align:bottom}
+.fill{font-weight:800;color:var(--w);border-bottom:2px solid var(--w);padding:0 2px;animation:drop .5s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.cf{position:fixed;top:-12px;width:10px;height:14px;border-radius:2px;pointer-events:none;z-index:9;animation:fall var(--d) linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>Sopa de Letras: Racismo</h1>
+<div class="stripes" id="stripes"></div>
+<p class="sub">Lê cada frase, descobre a palavra que falta e procura-a na grelha (horizontal, vertical ou diagonal). Arrasta o dedo ou o rato sobre as letras: quando acertares, a palavra acende-se e preenche o espaço.</p>
+<div class="wrap"><div id="grid" role="grid" aria-label="Sopa de letras"></div>
+<aside><div id="bar"></div><p id="st"></p><ol id="list"></ol></aside></div>
+</main><script>
+const G=[["D", "M", "N", "E", "S", "C", "R", "A", "V", "A", "T", "U", "R", "A", "P", "G"], ["G", "I", "A", "R", "E", "S", "I", "S", "T", "E", "N", "C", "I", "A", "I", "G"], ["J", "T", "S", "N", "S", "M", "H", "M", "A", "B", "O", "L", "I", "C", "A", "O"], ["P", "M", "H", "C", "T", "B", "S", "E", "G", "R", "E", "G", "A", "C", "A", "O"], ["R", "C", "V", "R", "R", "I", "G", "U", "A", "L", "D", "A", "D", "E", "N", "M"], ["E", "X", "O", "E", "E", "I", "R", "H", "R", "N", "B", "D", "F", "N", "A", "D"], ["C", "E", "J", "L", "G", "L", "M", "R", "R", "R", "T", "V", "C", "G", "P", "N"], ["O", "N", "A", "D", "O", "S", "V", "I", "A", "U", "V", "F", "N", "A", "A", "M"], ["N", "O", "L", "A", "V", "N", "J", "S", "N", "C", "N", "S", "R", "T", "R", "A"], ["C", "F", "N", "P", "U", "T", "I", "B", "T", "A", "I", "E", "O", "M", "T", "N"], ["E", "O", "U", "A", "S", "G", "J", "A", "J", "C", "C", "S", "A", "C", "H", "D"], ["I", "B", "M", "V", "U", "O", "J", "A", "L", "I", "H", "A", "M", "C", "E", "E"], ["T", "I", "B", "C", "J", "M", "V", "V", "T", "I", "G", "R", "O", "O", "I", "L"], ["O", "A", "S", "R", "A", "C", "I", "S", "M", "O", "S", "C", "D", "H", "D", "A"], ["L", "T", "O", "N", "A", "N", "N", "F", "X", "S", "G", "M", "V", "L", "N", "L"], ["D", "E", "S", "T", "E", "R", "E", "O", "T", "I", "P", "O", "O", "T", "M", "H"]],P={"DISCRIMINACAO": [[0, 0], [1, 1], [2, 2], [3, 3], [4, 4], [5, 5], [6, 6], [7, 7], [8, 8], [9, 9], [10, 10], [11, 11], [12, 12]], "ANTIRRACISMO": [[1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [7, 8], [8, 9], [9, 10], [10, 11], [11, 12], [12, 13]], "COLONIALISMO": [[4, 1], [5, 2], [6, 3], [7, 4], [8, 5], [9, 6], [10, 7], [11, 8], [12, 9], [13, 10], [14, 11], [15, 12]], "ESCRAVATURA": [[0, 3], [0, 4], [0, 5], [0, 6], [0, 7], [0, 8], [0, 9], [0, 10], [0, 11], [0, 12], [0, 13]], "ESTEREOTIPO": [[15, 1], [15, 2], [15, 3], [15, 4], [15, 5], [15, 6], [15, 7], [15, 8], [15, 9], [15, 10], [15, 11]], "RESISTENCIA": [[1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], [1, 10], [1, 11], [1, 12], [1, 13]], "PRECONCEITO": [[3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0]], "SEGREGACAO": [[3, 6], [3, 7], [3, 8], [3, 9], [3, 10], [3, 11], [3, 12], [3, 13], [3, 14], [3, 15]], "IGUALDADE": [[4, 5], [4, 6], [4, 7], [4, 8], [4, 9], [4, 10], [4, 11], [4, 12], [4, 13]], "APARTHEID": [[5, 14], [6, 14], [7, 14], [8, 14], [9, 14], [10, 14], [11, 14], [12, 14], [13, 14]], "XENOFOBIA": [[5, 1], [6, 1], [7, 1], [8, 1], [9, 1], [10, 1], [11, 1], [12, 1], [13, 1]], "ABOLICAO": [[2, 8], [2, 9], [2, 10], [2, 11], [2, 12], [2, 13], [2, 14], [2, 15]], "RACISMO": [[13, 3], [13, 4], [13, 5], [13, 6], [13, 7], [13, 8], [13, 9]], "MANDELA": [[7, 15], [8, 15], [9, 15], [10, 15], [11, 15], [12, 15], [13, 15]]},C=[{"k": "RACISMO", "d": "RACISMO", "t": "O ___ é a ideia falsa de que existem raças superiores a outras, usada para justificar desigualdades."}, {"k": "ESCRAVATURA", "d": "ESCRAVATURA", "t": "Durante séculos, milhões de africanos foram sequestrados e forçados à ___ no comércio transatlântico."}, {"k": "SEGREGACAO", "d": "SEGREGAÇÃO", "t": "Nos EUA, a ___ racial separava negros e brancos em escolas, autocarros e restaurantes."}, {"k": "ESTEREOTIPO", "d": "ESTEREÓTIPO", "t": "Um ___ é uma imagem simplificada e injusta que se aplica a todo um grupo de pessoas."}, {"k": "RESISTENCIA", "d": "RESISTÊNCIA", "t": "A ___ dos povos escravizados, com fugas e revoltas, mostra que nunca aceitaram a opressão."}, {"k": "IGUALDADE", "d": "IGUALDADE", "t": "A Declaração Universal dos Direitos Humanos afirma a ___ de todos em dignidade e direitos."}, {"k": "ABOLICAO", "d": "ABOLIÇÃO", "t": "A ___ da escravatura em Portugal e nas colónias foi decretada por etapas entre 1761 e 1875."}, {"k": "APARTHEID", "d": "APARTHEID", "t": "O ___ foi o regime de segregação racial imposto por lei na África do Sul até aos anos 1990."}, {"k": "PRECONCEITO", "d": "PRECONCEITO", "t": "O ___ é uma opinião negativa formada sem conhecer a pessoa, muitas vezes por causa da cor da pele."}, {"k": "XENOFOBIA", "d": "XENOFOBIA", "t": "A ___ é o medo ou o ódio contra quem vem de outro país ou de outra cultura."}, {"k": "MANDELA", "d": "MANDELA", "t": "Nelson ___ esteve preso 27 anos e tornou-se o primeiro presidente negro da África do Sul."}, {"k": "ANTIRRACISMO", "d": "ANTIRRACISMO", "t": "O ___ é agir no dia a dia contra o racismo: não basta apenas não ser racista."}, {"k": "COLONIALISMO", "d": "COLONIALISMO", "t": "O ___ impôs domínio sobre muitos povos e deixou desigualdades que ainda hoje se sentem."}, {"k": "DISCRIMINACAO", "d": "DISCRIMINAÇÃO", "t": "A ___ racial é proibida por lei e acontece quando alguém é tratado pior pela sua cor ou origem."}],N=16,COL=["#c0392b", "#b9770e", "#1e8a7a", "#2f6fe0", "#7b3fb0", "#c2255c", "#2d8a57", "#d35400", "#1f6f94", "#9c27a0", "#5a8a1f", "#44627d", "#a61e4d", "#3b49c8"];
+const grid=document.getElementById('grid'),list=document.getElementById('list'),st=document.getElementById('st'),bar=document.getElementById('bar');
+const cells=[];let found=new Set(),start=null,cur=[];
+COL.forEach((c,i)=>{const s=document.createElement('i');s.style.background=c;s.style.setProperty('--i',i);document.getElementById('stripes').appendChild(s);const b=document.createElement('i');b.style.setProperty('--w',c);bar.appendChild(b)});
+G.forEach((row,r)=>row.forEach((ch,c)=>{const d=document.createElement('div');d.className='c';d.textContent=ch;d.dataset.r=r;d.dataset.c=c;d.style.setProperty('--r',r);d.style.setProperty('--c',c);grid.appendChild(d);cells.push(d)}));
+const at=(r,c)=>cells[r*N+c];
+C.forEach((x,i)=>{const li=document.createElement('li');li.id='w-'+x.k;li.style.setProperty('--w',COL[i]);const [a,b]=x.t.split('___');li.append(a);const s=document.createElement('span');s.className='blank';s.innerHTML='&nbsp;';li.append(s);li.append(b);list.appendChild(li)});
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<70;i++){const e=document.createElement('div');e.className='cf';e.style.left=Math.random()*100+'vw';e.style.background=COL[i%COL.length];e.style.setProperty('--d',(2+Math.random()*2)+'s');e.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),5000)}}
+function mark(k,quiet){found.add(k);const i=C.findIndex(x=>x.k==k),w=COL[i];
+ P[k].forEach(([r,c],j)=>{const e=at(r,c);e.style.setProperty('--w',w);e.style.setProperty('--i',j);e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit')});
+ const li=document.getElementById('w-'+k);li.classList.add('done');const s=li.querySelector('span');s.className='fill';s.textContent=C[i].d;bar.children[i].classList.add('on');
+ if(!quiet&&found.size==C.length)setTimeout(confetti,500)}
+function upd(){st.textContent='Encontradas: '+found.size+' de '+C.length+(found.size==C.length?' — Parabéns, completaste!':'')}
+function line(a,b){const dr=Math.sign(b[0]-a[0]),dc=Math.sign(b[1]-a[1]),nr=Math.abs(b[0]-a[0]),nc=Math.abs(b[1]-a[1]);if(!(nr==0||nc==0||nr==nc))return[a];const n=Math.max(nr,nc),o=[];for(let i=0;i<=n;i++)o.push([a[0]+dr*i,a[1]+dc*i]);return o}
+function from(e){const t=document.elementFromPoint(e.clientX,e.clientY);return t&&t.classList.contains('c')?[+t.dataset.r,+t.dataset.c]:null}
+function draw(){cells.forEach(c=>c.classList.remove('sel'));cur.forEach(([r,c])=>at(r,c).classList.add('sel'))}
+grid.addEventListener('pointerdown',e=>{const p=from(e);if(!p)return;start=p;cur=[p];draw()});
+grid.addEventListener('pointermove',e=>{if(!start)return;const p=from(e);if(p){cur=line(start,p);draw()}});
+window.addEventListener('pointerup',()=>{if(!start)return;const s=cur.map(([r,c])=>G[r][c]).join(''),rs=[...s].reverse().join('');
+ for(const k of Object.keys(P)){if(!found.has(k)&&(k==s||k==rs))mark(k)}
+ start=null;cur=[];draw();upd()});
+upd();
+</script></body></html>
